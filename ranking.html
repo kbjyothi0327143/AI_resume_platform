@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ job['title'] }} rankings{% endblock %}
+{% block page_styles %}<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">{% endblock %}
+{% block content %}
+<section class="results-page page-container">
+    <div class="results-heading"><div><a class="back-link" href="{{ url_for('dashboard') }}">← Dashboard</a><div class="eyebrow">SKILLS-FIRST COMPARISON</div><h1>{{ job['title'] }}</h1><p>{{ candidates|length }} candidate{% if candidates|length != 1 %}s{% endif %} · Ranked by job-related match</p></div><a class="button button-plum button-small" href="{{ url_for('results', job_id=job['id']) }}">View results <span aria-hidden="true">↗</span></a></div>
+    <div class="score-explainer"><span class="explainer-icon">✦</span><div><strong>How this ranking works</strong><p>{% if job['required_skills'] %}Required skills count for 80% and job-description keyword overlap for 20%.{% else %}Job-description keyword overlap makes up the full score because no required skills were specified.{% endif %} Education, experience, and personal characteristics do not affect the score. Scores never make a hiring decision.</p></div></div>
+    {% if candidates %}
+        <div class="rank-list">
+        {% for candidate in candidates %}
+            <article class="rank-card">
+                <div class="rank-position"><span>{{ "%02d"|format(loop.index) }}</span><small>RANK</small></div>
+                <div class="rank-main">
+                    <div class="rank-top"><div><h2>{{ candidate['name'] }}</h2><p>{{ candidate['education'] or 'Education not identified' }}{% if candidate['experience'] %} · {{ candidate['experience'] }}{% endif %}</p></div><div class="score-badge {% if candidate['score'] >= 75 %}score-strong{% elif candidate['score'] >= 45 %}score-mid{% else %}score-low{% endif %}"><strong>{{ "%.0f"|format(candidate['score']) }}%</strong><span>match</span></div></div>
+                    <div class="rank-bar"><span style="width: {{ candidate['score'] }}%"></span></div>
+                    <div class="candidate-detail-grid"><div><span class="detail-label">SKILLS FOUND</span><div class="skill-list">{% if candidate['skills'] %}{% for skill in candidate['skills'].split('\n') %}<span class="skill-tag">{{ skill }}</span>{% endfor %}{% else %}<span class="detail-empty">No skills detected</span>{% endif %}</div></div><div><span class="detail-label">REQUIRED SKILLS MATCHED</span><div class="skill-list">{% if candidate['matched_skills'] %}{% for skill in candidate['matched_skills'].split('\n') %}<span class="skill-tag skill-tag-match">✓ {{ skill }}</span>{% endfor %}{% else %}<span class="detail-empty">No required skills matched</span>{% endif %}</div></div></div>
+                    {% if candidate['missing_skills'] %}<div class="missing-skills"><span>Not identified:</span> {{ candidate['missing_skills'].replace('\n', ', ') }}</div>{% endif %}
+                    <details class="score-reason"><summary>Why this score?</summary><p>{{ candidate['explanation'] }}</p></details>
+                    {% if candidate['review_required'] %}<div class="candidate-alert"><span aria-hidden="true">!</span><span><strong>Manual review recommended.</strong> {{ candidate['review_reason'] }}</span></div>{% endif %}
+                    <div class="rank-actions"><a class="subtle-link" href="{{ url_for('download_resume', candidate_id=candidate['id']) }}">View original resume <span aria-hidden="true">↗</span></a><div class="status-actions">
+                        <form method="post" action="{{ url_for('update_candidate_status', candidate_id=candidate['id']) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="return_to" value="ranking"><input type="hidden" name="status" value="Shortlisted"><button class="button button-small button-outline" type="submit">Shortlist</button></form>
+                        <form method="post" action="{{ url_for('update_candidate_status', candidate_id=candidate['id']) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="return_to" value="ranking"><input type="hidden" name="status" value="In review"><button class="text-button" type="submit">Keep in review</button></form>
+                    </div></div>
+                    <span class="current-status">Current status: {{ candidate['status'] }}</span>
+                </div>
+            </article>
+        {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state"><span class="empty-icon">✦</span><h3>No resumes to rank yet</h3><p>Upload resumes to see a transparent, skills-first comparison.</p><a class="button button-plum button-small" href="{{ url_for('upload') }}">Start a screening</a></div>
+    {% endif %}
+</section>
+{% endblock %}

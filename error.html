@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} · Something went wrong{% endblock %}
+{% block content %}
+<section class="error-page page-container"><div class="error-mark">✳</div><div class="eyebrow">A SMALL DETOUR</div><h1>{{ code }}</h1><p>{{ message }}</p><a class="button button-plum" href="{{ url_for('dashboard') if current_user else url_for('index') }}">Back to safety <span aria-hidden="true">↗</span></a></section>
+{% endblock %}

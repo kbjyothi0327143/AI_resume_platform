@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fff9f2">
+    <meta name="description" content="A thoughtful, transparent workspace for resume screening and human-led hiring.">
+    <title>{% block title %}LumaHire{% endblock %} · LumaHire</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block page_styles %}{% endblock %}
+    <script defer src="{{ url_for('static', filename='js/script.js') }}"></script>
+</head>
+<body>
+    <header class="site-header">
+        <nav class="nav-shell" aria-label="Main navigation">
+            <a class="brand" href="{{ url_for('index') }}" aria-label="LumaHire home">
+                <span class="brand-mark" aria-hidden="true">✦</span>
+                <span>Luma<span class="brand-accent">Hire</span></span>
+            </a>
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+                <span class="sr-only">Toggle navigation</span>
+                <span></span><span></span><span></span>
+            </button>
+            <div class="nav-links" id="primary-nav">
+                {% if current_user %}
+                    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                    <a href="{{ url_for('upload') }}">New screening</a>
+                    <span class="nav-user">{{ current_user['full_name'].split()[0] }}</span>
+                    <form class="nav-form" action="{{ url_for('logout') }}" method="post">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                        <button class="nav-logout" type="submit">Sign out</button>
+                    </form>
+                {% else %}
+                    <a href="{{ url_for('index') }}#how-it-works">How it works</a>
+                    <a href="{{ url_for('login') }}">Sign in</a>
+                    <a class="button button-small button-plum" href="{{ url_for('register') }}">Create account <span aria-hidden="true">↗</span></a>
+                {% endif %}
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <section class="flash-stack page-container" aria-label="Notifications">
+                    {% for category, message in messages %}
+                        <div class="flash flash-{{ category }}" role="status">
+                            <span aria-hidden="true">{% if category == 'success' %}✓{% elif category == 'error' %}!{% else %}✦{% endif %}</span>
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </section>
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <a class="brand footer-brand" href="{{ url_for('index') }}"><span class="brand-mark" aria-hidden="true">✦</span><span>Luma<span class="brand-accent">Hire</span></span></a>
+            <p>Thoughtful hiring, with people at the heart of every decision.</p>
+            <span class="footer-note">Private by design · Human-led decisions</span>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block page_styles %}<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">{% endblock %}
+{% block content %}
+<section class="dashboard-page page-container">
+    <div class="dashboard-welcome">
+        <div><div class="eyebrow">YOUR HIRING OVERVIEW</div><h1>A clearer view, <span>{{ current_user['full_name'].split()[0] }}.</span></h1><p>Here’s the latest across your resume reviews.</p></div>
+        <a class="button button-coral" href="{{ url_for('upload') }}"><span aria-hidden="true">＋</span> Start a screening</a>
+    </div>
+    <div class="stat-grid">
+        <article class="stat-card stat-card-lavender"><div class="stat-top"><span>Resumes uploaded</span><span class="stat-symbol">▤</span></div><strong>{{ stats.total_resumes }}</strong><small>Across all your roles</small></article>
+        <article class="stat-card stat-card-peach"><div class="stat-top"><span>Candidates</span><span class="stat-symbol">◉</span></div><strong>{{ stats.total_candidates }}</strong><small>Ready for a closer look</small></article>
+        <article class="stat-card stat-card-white"><div class="stat-top"><span>Shortlisted</span><span class="stat-symbol">✦</span></div><strong>{{ stats.shortlisted }}</strong><small>Selected by your team</small></article>
+        <article class="stat-card stat-card-white"><div class="stat-top"><span>Rejected</span><span class="stat-symbol">↗</span></div><strong>{{ stats.rejected }}</strong><small>Recorded by your team</small></article>
+        <article class="stat-card stat-card-plum"><div class="stat-top"><span>Average match</span><span class="stat-symbol">◌</span></div><strong>{{ stats.average_score }}<small class="stat-percent">%</small></strong><small>Transparent skills and keyword score</small></article>
+    </div>
+    <div class="dashboard-grid">
+        <section class="panel jobs-panel">
+            <div class="panel-heading"><div><span class="panel-kicker">YOUR WORK</span><h2>Recent screenings</h2></div><a href="{{ url_for('upload') }}" class="subtle-link">New screening <span aria-hidden="true">↗</span></a></div>
+            {% if jobs %}
+                <div class="job-list">
+                    {% for job in jobs %}
+                    <article class="job-row">
+                        <div class="job-icon">✳</div>
+                        <div class="job-info"><a href="{{ url_for('ranking', job_id=job['id']) }}">{{ job['title'] }}</a><span>{{ job['candidate_count'] }} candidate{% if job['candidate_count'] != 1 %}s{% endif %} · {{ job['created_at'][:10] }}</span></div>
+                        <a class="job-arrow" href="{{ url_for('results', job_id=job['id']) }}" aria-label="View results for {{ job['title'] }}">↗</a>
+                    </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty-state"><span class="empty-icon">✦</span><h3>Your next search starts here</h3><p>Create a screening and upload resumes to see your insights.</p><a class="button button-plum button-small" href="{{ url_for('upload') }}">Create a screening</a></div>
+            {% endif %}
+        </section>
+        <section class="panel insights-panel">
+            <div class="panel-heading"><div><span class="panel-kicker">CANDIDATE SNAPSHOT</span><h2>Review activity</h2></div><span class="insight-icon">◒</span></div>
+            <div class="donut-wrap">
+                <div class="donut-chart" style="--shortlisted: {{ chart.shortlisted }}; --in-review: {{ chart.in_review }}; --rejected: {{ chart.rejected }};"><div><strong>{{ stats.total_candidates }}</strong><span>total</span></div></div>
+                <div class="donut-legend"><div><i class="legend-dot legend-shortlisted"></i><span>Shortlisted</span><strong>{{ stats.shortlisted }}</strong></div><div><i class="legend-dot legend-review"></i><span>In review</span><strong>{{ stats.total_candidates - stats.shortlisted - stats.rejected }}</strong></div><div><i class="legend-dot legend-rejected"></i><span>Rejected</span><strong>{{ stats.rejected }}</strong></div></div>
+            </div>
+            <div class="review-reminder"><span aria-hidden="true">♡</span><p><strong>{{ stats.needs_review }} resume{% if stats.needs_review != 1 %}s{% endif %}</strong> flagged for a closer human look.</p></div>
+        </section>
+    </div>
+    <div class="dashboard-note"><span>✦</span><p>Scores are guidance, not verdicts. Every candidate remains available for review by your team.</p></div>
+</section>
+{% endblock %}

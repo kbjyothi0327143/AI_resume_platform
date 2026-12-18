@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}A brighter way to find the right people{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="hero-orb hero-orb-one" aria-hidden="true"></div>
+    <div class="hero-orb hero-orb-two" aria-hidden="true"></div>
+    <div class="hero-inner page-container">
+        <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> A more thoughtful way to hire</div>
+            <h1>Find the right fit.<br><span>Keep people in focus.</span></h1>
+            <p class="hero-lede">A clear, skills-first workspace that helps your team make sense of resumes and make better-informed decisions, together.</p>
+            <div class="hero-actions">
+                <a class="button button-coral" href="{{ url_for('register') }}">Get started <span aria-hidden="true">↗</span></a>
+                <a class="text-link" href="#how-it-works">Explore the platform <span aria-hidden="true">↓</span></a>
+            </div>
+            <div class="hero-proof"><span class="proof-stars" aria-hidden="true">✦ ✦ ✦</span><span>Transparent scores. Human decisions.</span></div>
+        </div>
+        <div class="hero-visual" aria-label="Illustration of a candidate match summary">
+            <div class="visual-backdrop"></div>
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="floating-note note-top"><span class="note-icon note-icon-lilac">✳</span><span><strong>Skills-first</strong><small>Job-related insights</small></span></div>
+            <div class="match-card">
+                <div class="match-card-top"><span class="mini-label">SCREENING OVERVIEW</span><span class="match-menu">···</span></div>
+                    <div class="match-profile"><div class="avatar avatar-lavender">✦</div><div><strong>Role-based signals</strong><span>Clear and explainable</span></div><span class="match-score">✓</span></div>
+                <div class="match-rule"></div>
+                    <div class="match-row"><span>Scoring approach</span><strong>Transparent</strong></div>
+                    <div class="skill-chips"><span>Job skills</span><span>Role context</span><span>Human review</span></div>
+                <div class="match-progress"><span></span></div>
+                <div class="match-card-bottom"><span class="status-pip"></span> Ready for your review</div>
+            </div>
+            <div class="floating-note note-bottom"><span class="note-icon note-icon-coral">♡</span><span><strong>Human-led</strong><small>You make the call</small></span></div>
+            <div class="sparkle sparkle-one" aria-hidden="true">✦</div><div class="sparkle sparkle-two" aria-hidden="true">✧</div>
+        </div>
+    </div>
+    <div class="hero-wave" aria-hidden="true"></div>
+</section>
+
+<section class="trust-strip">
+    <div class="page-container trust-inner"><span>BUILT FOR BETTER DECISIONS</span><i></i><p>Clear signals, not black-box verdicts.</p><i></i><p>Your judgment always comes first.</p></div>
+</section>
+
+<section class="section page-container" id="how-it-works">
+    <div class="section-heading">
+        <div class="eyebrow eyebrow-centered">MADE FOR YOUR WORKFLOW</div>
+        <h2>Less sorting. <span>More seeing.</span></h2>
+        <p>Bring consistency to the first look, without losing the human perspective that makes great hiring.</p>
+    </div>
+    <div class="feature-grid">
+        <article class="feature-card"><div class="feature-icon feature-icon-lavender">⌕</div><h3>One clear shortlist</h3><p>Compare resumes against the skills and role details that matter for this specific opening.</p><span class="feature-index">01</span></article>
+        <article class="feature-card feature-card-raised"><div class="feature-icon feature-icon-coral">◷</div><h3>Know how scores work</h3><p>Every match shows its skills and keyword breakdown, so your team can understand the signal.</p><span class="feature-index">02</span></article>
+        <article class="feature-card"><div class="feature-icon feature-icon-plum">♡</div><h3>People stay in control</h3><p>Scores never reject anyone. Review the original resume and make every final decision yourself.</p><span class="feature-index">03</span></article>
+    </div>
+</section>
+
+<section class="how-section">
+    <div class="page-container how-layout">
+        <div class="how-copy"><div class="eyebrow">A SIMPLE, THOUGHTFUL FLOW</div><h2>From a stack of resumes to a clearer next step.</h2><p>Start with the role. LumaHire helps surface job-related information, then gives your team a consistent place to discuss what comes next.</p><a class="text-link" href="{{ url_for('register') }}">Start your first screening <span aria-hidden="true">↗</span></a></div>
+        <div class="steps-list">
+            <div class="step-item"><span class="step-number">01</span><div><h3>Describe the opportunity</h3><p>Add the role, its responsibilities and the skills you need.</p></div></div>
+            <div class="step-item"><span class="step-number">02</span><div><h3>Upload resumes together</h3><p>Share PDF or DOCX files and get consistent, explainable comparisons.</p></div></div>
+            <div class="step-item"><span class="step-number">03</span><div><h3>Review with context</h3><p>Open each original resume, discuss the evidence and record your decision.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="closing-cta page-container"><div class="cta-card"><div><div class="eyebrow">YOUR NEXT GREAT HIRE STARTS HERE</div><h2>Make room for the right conversation.</h2></div><a class="button button-plum" href="{{ url_for('register') }}">Create your workspace <span aria-hidden="true">↗</span></a><span class="cta-decor" aria-hidden="true">✳</span></div></section>
+{% endblock %}

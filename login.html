@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block content %}
+<section class="auth-shell page-container">
+    <div class="auth-intro">
+        <div class="eyebrow">WELCOME BACK</div>
+        <h1>Good hiring starts with a <span>clearer view.</span></h1>
+        <p>Pick up where your team left off and keep every candidate conversation moving.</p>
+        <div class="auth-quote"><span aria-hidden="true">✦</span><p>“A score should start a conversation, never end one.”</p></div>
+    </div>
+    <div class="auth-card">
+        <div class="auth-card-heading"><span class="auth-kicker">YOUR WORKSPACE</span><h2>Sign in</h2><p>Enter your account details to continue.</p></div>
+        <form method="post" class="form-stack">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="you@company.com" maxlength="254" required>
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Your password" required>
+            <button class="button button-coral button-full" type="submit">Sign in <span aria-hidden="true">↗</span></button>
+        </form>
+        <p class="auth-switch">New to LumaHire? <a href="{{ url_for('register') }}">Create an account</a></p>
+        <div class="auth-security"><span aria-hidden="true">⌑</span> Your workspace is private to your account.</div>
+    </div>
+</section>
+{% endblock %}

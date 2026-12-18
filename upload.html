@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}New screening{% endblock %}
+{% block page_styles %}<link rel="stylesheet" href="{{ url_for('static', filename='css/upload.css') }}">{% endblock %}
+{% block content %}
+<section class="upload-page page-container">
+    <div class="upload-heading"><div><a class="back-link" href="{{ url_for('dashboard') }}">← Back to dashboard</a><div class="eyebrow">START A THOUGHTFUL SEARCH</div><h1>Set up your <span>screening.</span></h1><p>Tell us what matters for this role, then bring the resumes together.</p></div><div class="heading-mark" aria-hidden="true">✳</div></div>
+    <form method="post" enctype="multipart/form-data" class="screening-form" data-upload-form>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <div class="form-section">
+            <div class="form-section-heading"><span class="section-number">01</span><div><h2>About the role</h2><p>Use job-related information to guide a transparent comparison.</p></div></div>
+            <div class="field-block"><label for="job_title">Job title <span class="required-star">*</span></label><input id="job_title" name="job_title" type="text" maxlength="160" placeholder="e.g. Senior product designer" required></div>
+            <div class="field-block"><label for="job_description">Job description <span class="required-star">*</span></label><textarea id="job_description" name="job_description" rows="5" maxlength="12000" placeholder="Describe the role, responsibilities and what success looks like…" required></textarea><span class="field-help">Focus on the work and qualifications needed. Do not include sensitive personal characteristics.</span></div>
+            <div class="field-block"><label for="required_skills">Required skills <span class="optional-label">Optional</span></label><textarea id="required_skills" name="required_skills" rows="3" maxlength="3000" placeholder="Add skills separated by commas, e.g. Figma, UX research, prototyping"></textarea><span class="field-help">These skills carry 80% of the match score when provided.</span></div>
+        </div>
+        <div class="form-section upload-section">
+            <div class="form-section-heading"><span class="section-number">02</span><div><h2>Add resumes</h2><p>Upload up to 20 PDF or DOCX files, up to 8 MB each.</p></div></div>
+            <label for="resumes" class="drop-zone" data-drop-zone>
+                <span class="upload-cloud" aria-hidden="true">↑</span><strong>Choose resumes to upload</strong><span>or drag and drop PDF or DOCX files here</span><span class="file-limit">Maximum 20 files · 30 MB total</span>
+                <input id="resumes" name="resumes" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple required>
+            </label>
+            <div class="selected-files" data-file-list aria-live="polite"></div>
+            <div class="upload-progress" data-upload-progress hidden role="status" aria-live="polite">
+                <div class="progress-label"><span data-progress-message>Preparing secure upload…</span><strong data-progress-value>0%</strong></div>
+                <progress max="100" value="0" data-progress-bar>0%</progress>
+            </div>
+            <div class="privacy-note"><span aria-hidden="true">⌑</span><span>Resumes are private to your account. Files are stored locally by default, or in your configured private S3 bucket.</span></div>
+        </div>
+        <div class="form-submit"><p><span>♡</span> Scores are advisory. Your team reviews every candidate.</p><button class="button button-coral" type="submit" data-submit-button>Upload and process <span aria-hidden="true">↗</span></button></div>
+    </form>
+</section>
+{% endblock %}
