@@ -1,5 +1,5 @@
 # LumaHire — AI-Based Resume Ranking and Filtering Platform
-
+**[Open LumaHire Live App](https://devtunnels.ms)**
 LumaHire is a Flask and SQLite demonstration project for organizing resume reviews. It extracts text from PDF and DOCX files, compares job-related skills and description keywords, explains each score, and gives reviewers a way to inspect the original resume and record their own decisions.
 
 **Scores are advisory, not hiring decisions.** The platform does not automatically reject candidates. Education and experience are displayed as extracted context, not scored. Age, gender, religion, caste, photographs, disability and other sensitive characteristics are not used in matching.
